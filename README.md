@@ -13,9 +13,9 @@ npm.cmd run dev
 
 Open the localhost address printed by Vite. Run `npm.cmd run build` to type-check and build, then `npm.cmd run preview` to serve the production build locally. Initial dependency acquisition requires internet access. The Day 1 app uses bundled fixtures and system fonts and makes no runtime data requests. The UI requires no GPU inference.
 
-## Day 1 dashboard
+## Current dashboard
 
-- The Breakwater exercise uses a fictional 2D schematic, four animated exercise assets, grid and asset layers, zoom, and selectable asset details.
+- The Breakwater exercise uses a fictional schematic in flat 2D and tilted 3D views. Both views share playback time and asset selection. Drag the map or focus it and use the arrow keys to pan. Use the map controls to zoom, recenter, and toggle the grid or asset layer.
 - Playback supports play, pause, replay, reset, scrubbing, and milestone jumps.
 - Logistics shows read-only administrative fixture records. Audit shows playback and export actions for the current browser session and clears on refresh.
 - Export snapshot downloads a JSON report with the exercise time, elapsed milestones, administrative fixtures, and an explicit `SIMULATED` provenance field.

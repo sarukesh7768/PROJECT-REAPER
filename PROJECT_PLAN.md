@@ -1,6 +1,6 @@
 # Fieldline seven-day MVP plan
 
-Start date 28 November 2026, local time in India. The demonstration target is 4 December 2026. Day 1 ships the foundation. Later rows describe planned work.
+Start date 28 November 2026, local time in India. The demonstration target is 4 December 2026. Day 1 ships the foundation. The first Day 2 increment adds offline panning, zoom, layer controls, and a 3D tilt of the fictional schematic with shared playback. The geographic renderer and public basemap remain planned.
 
 | Day | Deliverable | Acceptance check |
 | --- | --- | --- |

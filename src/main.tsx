@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { assets, clock, duration, milestones, records } from './scenario'
+import { ExerciseMap } from './ExerciseMap'
 import './style.css'
 
 const views = ['Overview', 'Logistics', 'Audit'] as const
@@ -11,9 +12,6 @@ function App() {
   const [view, setView] = useState<View>('Overview')
   const [second, setSecond] = useState(0)
   const [playing, setPlaying] = useState(false)
-  const [showAssets, setShowAssets] = useState(true)
-  const [showGrid, setShowGrid] = useState(true)
-  const [zoom, setZoom] = useState(1)
   const [selected, setSelected] = useState<typeof assets[number]>(assets[0])
   const [audit, setAudit] = useState<AuditEntry[]>([])
   const active = playing && second < duration
@@ -69,30 +67,9 @@ function App() {
           <div><p className="eyebrow">EXERCISE / BRK-01</p><h1>{view === 'Overview' ? 'Breakwater exercise' : view}</h1></div>
           <span className="badge">SIMULATED</span>
         </div>
-        {view === 'Overview' && <>
+        <div hidden={view !== 'Overview'}>
           <div className="dashboard">
-            <section className="panel map-panel" aria-label="Fictional exercise map">
-              <header><h2>Exercise map</h2><div className="map-controls">
-                <label><input type="checkbox" checked={showGrid} onChange={event => setShowGrid(event.target.checked)} /> Grid</label>
-                <label><input type="checkbox" checked={showAssets} onChange={event => setShowAssets(event.target.checked)} /> Assets</label>
-                <button aria-label="Zoom out" disabled={zoom <= 1} onClick={() => setZoom(value => Math.max(1, value - 0.25))}>−</button>
-                <button aria-label="Zoom in" disabled={zoom >= 1.5} onClick={() => setZoom(value => Math.min(1.5, value + 0.25))}>+</button>
-              </div></header>
-              <div className="map">
-                <div className={showGrid ? 'chart grid' : 'chart'} style={{ transform: `scale(${zoom})` }}>
-                  <div className="coast" />
-                  <span className="region west">WEST RIDGE</span><span className="region bay">BREAKWATER BAY</span>
-                  {showAssets && assets.map(asset => {
-                    const x = asset.start[0] + (asset.end[0] - asset.start[0]) * second / duration
-                    const y = asset.start[1] + (asset.end[1] - asset.start[1]) * second / duration
-                    return <button key={asset.id} className="marker" style={{ left: x + '%', top: y + '%' }}
-                      aria-label={asset.name} aria-pressed={selected.id === asset.id}
-                      onClick={() => setSelected(asset)}>{asset.symbol}</button>
-                  })}
-                </div>
-                <span className="map-note">Fictional geography · Local schematic</span>
-              </div>
-            </section>
+            <ExerciseMap second={second} selected={selected} onSelect={setSelected} />
             <aside className="panel">
               <header><h2>Exercise assets</h2><span className="subtle">{assets.length} records</span></header>
               <div className="asset-list">
@@ -114,7 +91,7 @@ function App() {
             <div className="events">{milestones.map(event => <button key={event.second} onClick={() => { seek(event.second); log('Opened milestone: ' + event.label) }}>
               <span>{clock(event.second)}</span> {event.label}</button>)}</div>
           </section>
-        </>}
+        </div>
         {view === 'Logistics' && <section className="panel">
           <header><h2>Administrative equipment records</h2></header>
           <table><thead><tr><th>Asset</th><th>Record</th><th>Status</th></tr></thead>
